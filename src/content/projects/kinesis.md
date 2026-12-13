@@ -7,6 +7,7 @@ url: "/kinesis/"
 icon: "/icons/kinesis.svg"
 featured: true
 highlight: true
+caseStudy: "design-systems"
 date: 2026-06-09
 ---
 

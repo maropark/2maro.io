@@ -1,0 +1,247 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../../components/Footer.astro';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: entries[(i + 1) % entries.length] },
+  }));
+}
+
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+const { title, summary, kicker, role, year, tools, cover, coverAlt, links } = entry.data;
+---
+
+<BaseLayout title={title} description={summary} ogImage={cover}>
+  <article class="case">
+    <header class="case-header">
+      <p class="case-kicker handwritten">{kicker}</p>
+      <h1 class="case-title">{title}</h1>
+      <p class="case-summary">{summary}</p>
+
+      <dl class="case-meta">
+        <div><dt>Role</dt><dd>{role}</dd></div>
+        <div><dt>Year</dt><dd>{year}</dd></div>
+        <div><dt>Built with</dt><dd>{tools.join(', ')}</dd></div>
+      </dl>
+
+      {links.length > 0 && (
+        <div class="case-links">
+          {links.map(({ label, href }) => (
+            <a href={href} class="tape-link" target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}>{label} →</a>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <img class="case-cover" src={cover} alt={coverAlt} width="1200" height="750" />
+
+    <div class="case-body">
+      <Content />
+    </div>
+
+    <nav class="case-nav" aria-label="More work">
+      <a href="/#workshop" class="case-nav-link handwritten">← all work</a>
+      <a href={`/work/${next.id}`} class="case-nav-link handwritten">next: {next.data.title} →</a>
+    </nav>
+  </article>
+
+  <Footer slot="footer" />
+</BaseLayout>
+
+<style>
+  .case {
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-3xl);
+  }
+
+  .case-header {
+    margin-bottom: var(--space-xl);
+  }
+
+  .case-kicker {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-washi-teal);
+    margin-bottom: var(--space-xs);
+  }
+
+  .case-title {
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    line-height: 1.15;
+    margin-bottom: var(--space-md);
+  }
+
+  .case-summary {
+    font-size: 1.1rem;
+    color: var(--color-pencil);
+    max-width: 36em;
+    margin-bottom: var(--space-lg);
+  }
+
+  .case-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md) var(--space-2xl);
+    padding: var(--space-md) 0;
+    border-top: 1px dashed var(--color-kraft);
+    border-bottom: 1px dashed var(--color-kraft);
+  }
+
+  .case-meta dt {
+    font-family: 'Caveat', cursive;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-pencil);
+  }
+
+  .case-meta dd {
+    font-size: 0.9rem;
+  }
+
+  .case-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+  }
+
+  .tape-link {
+    display: inline-block;
+    font-family: 'Caveat', cursive;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 4px 14px;
+    color: white;
+    background: var(--color-washi-teal);
+    transform: rotate(-1deg);
+    transition: transform var(--transition-fast);
+  }
+
+  .tape-link:nth-child(even) {
+    background: var(--color-stamp-red);
+    transform: rotate(1deg);
+  }
+
+  .tape-link:hover {
+    transform: rotate(0deg) scale(1.05);
+  }
+
+  .case-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-kraft);
+    box-shadow: var(--shadow-paper);
+    margin-bottom: var(--space-xl);
+  }
+
+  /* Prose */
+  .case-body {
+    max-width: 40em;
+  }
+
+  .case-body :global(h2) {
+    font-size: 1.5rem;
+    margin-top: var(--space-2xl);
+    margin-bottom: var(--space-md);
+  }
+
+  .case-body :global(p) {
+    margin-bottom: var(--space-md);
+  }
+
+  .case-body :global(ul),
+  .case-body :global(ol) {
+    margin-bottom: var(--space-md);
+    padding-left: var(--space-xl);
+  }
+
+  .case-body :global(li) {
+    margin-bottom: var(--space-sm);
+  }
+
+  .case-body :global(a) {
+    color: var(--color-stamp-red);
+  }
+
+  .case-body :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--color-kraft);
+    box-shadow: var(--shadow-paper);
+  }
+
+  .case-body :global(p > a > img),
+  .case-body :global(p > img) {
+    margin: var(--space-lg) 0;
+  }
+
+  .case-body :global(.shot-row) {
+    display: grid;
+    gap: var(--space-md);
+    align-items: end;
+    margin: var(--space-lg) 0;
+  }
+
+  .case-body :global(.shot-row--2) {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .case-body :global(.shot-row--4) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .case-body :global(figure) {
+    margin: 0;
+  }
+
+  .case-body :global(figcaption) {
+    font-family: 'Caveat', cursive;
+    font-size: 1.05rem;
+    color: var(--color-pencil);
+    margin-top: var(--space-xs);
+  }
+
+  .case-nav {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-lg);
+    border-top: 1px dashed var(--color-kraft);
+  }
+
+  .case-nav-link {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-stamp-red);
+    text-decoration: none;
+  }
+
+  .case-nav-link:hover {
+    text-decoration: underline;
+  }
+
+  :global(.nightfall-night) .case-cover,
+  :global(.nightfall-night) .case-body :global(img) {
+    filter: brightness(0.85) saturate(0.9);
+  }
+
+  @media (max-width: 640px) {
+    .case-body :global(.shot-row--2) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case-body :global(.shot-row--4) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

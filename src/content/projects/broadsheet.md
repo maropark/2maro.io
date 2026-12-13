@@ -7,6 +7,7 @@ url: "/broadsheet/"
 icon: "/icons/broadsheet.svg"
 featured: true
 highlight: true
+caseStudy: "design-systems"
 date: 2026-07-12
 ---
 

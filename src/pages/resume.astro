@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Footer from '../components/Footer.astro';
+import { Content } from '../data/resume.md';
+---
+
+<BaseLayout title="Résumé" description="Résumé of Maro Park, full-stack engineer and tech lead in Los Angeles.">
+  <section class="resume-page">
+    <header class="page-header">
+      <p class="page-subtitle handwritten">the short version</p>
+      <a href="/maro-park-resume.pdf" class="resume-download" download>Download the PDF</a>
+    </header>
+
+    <div class="resume-body">
+      <Content />
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>
+
+<style>
+  .resume-page {
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-3xl);
+  }
+
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
+
+  .page-subtitle {
+    font-size: 1.2rem;
+    color: var(--color-pencil);
+    margin: 0;
+  }
+
+  .resume-download {
+    font-family: 'Caveat', cursive;
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: white;
+    background: var(--color-stamp-red);
+    padding: 6px 16px;
+    transform: rotate(-1deg);
+    transition: transform var(--transition-fast);
+  }
+
+  .resume-download:hover {
+    transform: rotate(0deg) scale(1.05);
+  }
+
+  .resume-body :global(h1) {
+    font-size: clamp(2rem, 6vw, 2.6rem);
+    margin-bottom: var(--space-xs);
+  }
+
+  .resume-body :global(h1 + p) {
+    font-size: 0.9rem;
+    color: var(--color-pencil);
+  }
+
+  .resume-body :global(h2) {
+    font-size: 1.35rem;
+    margin-top: var(--space-xl);
+    margin-bottom: var(--space-sm);
+    padding-bottom: var(--space-xs);
+    border-bottom: 1px solid var(--color-kraft);
+  }
+
+  .resume-body :global(h3) {
+    font-size: 1.05rem;
+    margin-top: var(--space-lg);
+    margin-bottom: 2px;
+  }
+
+  .resume-body :global(p) {
+    font-size: 0.92rem;
+    margin-bottom: var(--space-sm);
+  }
+
+  .resume-body :global(ul) {
+    padding-left: var(--space-lg);
+    margin-bottom: var(--space-sm);
+  }
+
+  .resume-body :global(li) {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: var(--space-xs);
+  }
+
+  .resume-body :global(a) {
+    color: var(--color-stamp-red);
+  }
+</style>

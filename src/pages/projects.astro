@@ -2,13 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Footer from '../components/Footer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import WorkCard from '../components/WorkCard.astro';
 import { getCollection } from 'astro:content';
 
 const allProjects = await getCollection('projects');
 const projects = allProjects.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="Workshop" description="Projects I'm building — open source tools, apps, and experiments.">
+<BaseLayout title="Workshop" description="Case studies and projects by Maro Park: design systems, AI tools, and open source.">
 
   <section class="projects-page">
     <header class="page-header">
@@ -16,6 +18,23 @@ const projects = allProjects.sort((a, b) => b.data.date.valueOf() - a.data.date.
       <p class="page-subtitle handwritten">things pinned to the board</p>
     </header>
 
+    <h2 class="projects-label handwritten">selected work</h2>
+    <div class="projects-grid projects-grid--work">
+      {work.map((entry, i) => (
+        <WorkCard
+          slug={entry.id}
+          title={entry.data.title}
+          summary={entry.data.summary}
+          kicker={entry.data.kicker}
+          tools={entry.data.tools}
+          cover={entry.data.cover}
+          coverAlt={entry.data.coverAlt}
+          index={i}
+        />
+      ))}
+    </div>
+
+    <h2 class="projects-label handwritten">everything on the board</h2>
     <div class="projects-grid">
       {projects.map((project) => (
         <ProjectCard
@@ -52,6 +71,17 @@ const projects = allProjects.sort((a, b) => b.data.date.valueOf() - a.data.date.
   .page-subtitle {
     font-size: 1.2rem;
     color: var(--color-pencil);
+  }
+
+  .projects-label {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-pencil);
+    margin: var(--space-xl) 0 var(--space-md);
+  }
+
+  .projects-grid--work {
+    margin-bottom: var(--space-2xl);
   }
 
   .projects-grid {

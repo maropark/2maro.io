@@ -26,7 +26,26 @@ const projects = defineCollection({
     icon: z.string().optional(),
     featured: z.boolean().default(false),
     highlight: z.boolean().default(false),
+    // Slug of the case study in `work` that already covers this project.
+    // The home page lists those under Selected work, not in the bench rows.
+    caseStudy: z.string().optional(),
     date: z.coerce.date(),
+  }),
+});
+
+const work = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/work' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    kicker: z.string(),
+    role: z.string(),
+    year: z.string(),
+    tools: z.array(z.string()).default([]),
+    cover: z.string(),
+    coverAlt: z.string(),
+    order: z.number(),
+    links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
   }),
 });
 
@@ -39,4 +58,4 @@ const musings = defineCollection({
   }),
 });
 
-export const collections = { blog, projects, musings };
+export const collections = { blog, projects, work, musings };

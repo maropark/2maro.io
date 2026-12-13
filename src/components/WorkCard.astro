@@ -1,0 +1,126 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  summary: string;
+  kicker: string;
+  tools: string[];
+  cover: string;
+  coverAlt: string;
+  index?: number;
+}
+
+const { slug, title, summary, kicker, tools, cover, coverAlt, index = 0 } = Astro.props;
+const patterns = ['w-kraft', 'w-dotgrid', 'w-tartan', 'w-linen'];
+const pattern = patterns[index % patterns.length];
+---
+
+<a class="work-card paper-card paper-stacked" href={`/work/${slug}`}>
+  <span class:list={['washi-tape work-card-tape', pattern]} aria-hidden="true"></span>
+  <img class="work-card-cover" src={cover} alt={coverAlt} width="1200" height="750" loading={index < 2 ? 'eager' : 'lazy'} />
+  <div class="work-card-body">
+    <p class="work-card-kicker handwritten">{kicker}</p>
+    <h3 class="work-card-title">{title}</h3>
+    <p class="work-card-summary">{summary}</p>
+    {tools.length > 0 && (
+      <div class="work-card-tools">
+        {tools.slice(0, 4).map((t) => <span class="work-card-tool">{t}</span>)}
+      </div>
+    )}
+    <span class="work-card-more handwritten">read the case study →</span>
+  </div>
+</a>
+
+<style>
+  .work-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .work-card-tape {
+    width: 90px;
+    height: 24px;
+    top: -10px;
+    left: 28px;
+    opacity: 0.7;
+    z-index: 2;
+  }
+
+  .work-card-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
+    object-fit: cover;
+    border-bottom: 1px solid var(--color-kraft);
+  }
+
+  .work-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-lg) var(--space-lg);
+    flex: 1;
+  }
+
+  .work-card-kicker {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-washi-teal);
+    margin: 0;
+  }
+
+  .work-card-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0;
+    transition: color var(--transition-fast);
+  }
+
+  .work-card:hover .work-card-title,
+  .work-card:focus-visible .work-card-title {
+    color: var(--color-stamp-red);
+  }
+
+  .work-card-summary {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--color-pencil);
+    margin: 0;
+  }
+
+  .work-card-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .work-card-tool {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 1px 6px;
+    background: var(--color-paper-alt);
+    border: 1px solid var(--color-kraft);
+    border-radius: 2px;
+    color: var(--color-pencil);
+    white-space: nowrap;
+  }
+
+  .work-card-more {
+    margin-top: auto;
+    padding-top: var(--space-sm);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-stamp-red);
+  }
+
+  /* The covers are daylight paper. At night, dim them so they do not glare. */
+  :global(.nightfall-night) .work-card-cover {
+    filter: brightness(0.82) saturate(0.9);
+  }
+</style>

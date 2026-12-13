@@ -4,6 +4,7 @@ const tabs = [
   { label: 'Journal', href: '/blog', anchor: '#journal', color: 'red' },
   { label: 'Thoughts', href: '/musings', anchor: '#thoughts', color: 'blue' },
   { label: "Author's Note", href: '/about', anchor: '#authors-note', color: 'yellow' },
+  { label: 'Résumé', href: '/resume', anchor: '/resume', color: 'plum' },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -114,6 +115,14 @@ const isHome = currentPath === '/';
     color: var(--color-ballpoint-blue);
   }
 
+  .journal-tab--plum {
+    border-right: 3px solid var(--color-plum);
+  }
+
+  .journal-tab--plum .journal-tab-label {
+    color: var(--color-plum);
+  }
+
   /* Hover */
   .journal-tab:hover {
     width: 52px;
@@ -163,10 +172,18 @@ const isHome = currentPath === '/';
       top: auto;
       flex-direction: row;
       gap: 0;
-      justify-content: center;
+      /* Five tabs (six with "back") are wider than a small phone. Let the
+         bar scroll sideways on its own; `safe` keeps the first tab reachable. */
+      justify-content: safe center;
+      overflow-x: auto;
+      scrollbar-width: none;
       background: var(--color-paper-alt);
       border-bottom: 1px solid var(--color-kraft);
-      padding: 0 var(--space-md);
+      padding: 0 var(--space-sm);
+    }
+
+    .journal-tabs::-webkit-scrollbar {
+      display: none;
     }
 
     .journal-tab {
@@ -178,7 +195,8 @@ const isHome = currentPath === '/';
       border-bottom: 3px solid transparent;
       border-left: none;
       width: auto;
-      padding: var(--space-sm) var(--space-md);
+      flex-shrink: 0;
+      padding: var(--space-sm) 0.6rem;
       background: transparent;
     }
 
@@ -204,6 +222,10 @@ const isHome = currentPath === '/';
       border-right: none;
     }
 
+    .journal-tab--plum {
+      border-right: none;
+    }
+
     .journal-tab.active {
       width: auto;
       box-shadow: none;
@@ -224,6 +246,10 @@ const isHome = currentPath === '/';
 
     .journal-tab--blue.active {
       border-bottom-color: var(--color-ballpoint-blue);
+    }
+
+    .journal-tab--plum.active {
+      border-bottom-color: var(--color-plum);
     }
 
     .journal-tab:hover {

@@ -21,12 +21,12 @@ interface Props {
 
 const {
   title,
-  description = 'Notes from an open-source builder. A retro dev journal by Maro.',
+  description = 'Maro Park is a full-stack engineer and tech lead in Los Angeles who builds internal tools, AI-assisted workflows, and design systems.',
   ogImage = '/og-image.png',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const fullTitle = title === 'Home' ? '2maro.io — The Backlog' : `${title} — 2maro.io`;
+const fullTitle = title === 'Home' ? 'Maro Park · 2maro.io, The Backlog' : `${title} — 2maro.io`;
 const isIndex = Astro.url.pathname === '/' || Astro.url.pathname === '';
 ---
 

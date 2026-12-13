@@ -3,7 +3,7 @@ title: "Open in Terminal"
 description: "Obsidian community plugin — opens a system terminal at the directory of the current note. Supports 15+ terminal apps across macOS, Linux, and Windows."
 status: "shipped"
 tech: ["typescript", "obsidian-plugin", "obsidian-api", "node"]
-github: "https://github.com/maropark/obsidian-open-in-terminal"
+github: "https://github.com/maropark/obsidian-jump-to-terminal"
 icon: "/icons/obsidian.svg"
 featured: true
 date: 2026-04-15

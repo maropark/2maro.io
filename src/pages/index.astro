@@ -61,6 +61,7 @@ const musings = allMusings.sort((a, b) => b.data.date.valueOf() - a.data.date.va
           cover={entry.data.cover}
           coverAlt={entry.data.coverAlt}
           index={i}
+          lead={i === 0 && work.length % 2 === 1}
         />
       ))}
     </div>

@@ -7,7 +7,7 @@ year: "2026"
 tools: ["TypeScript", "Bun", "Playwright", "GitHub Actions"]
 cover: "/work/asset-pipeline/cover.jpg"
 coverAlt: "A hand-drawn flow: the artist adds art, CI checks it, contact sheets render, and a person reviews."
-order: 4
+order: 5
 ---
 
 Miru is an iPhone app I am building with React Native and Expo. Its rooms, items and pets are illustrated, and the illustrator is not an engineer. The pipeline's job is to let them ship art without me in the loop for anything a machine can check.

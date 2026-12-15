@@ -7,7 +7,7 @@ year: "2026"
 tools: ["TypeScript", "Cloudflare Workers", "Postgres", "Rust and Tauri"]
 cover: "/work/ai-tools/cover.jpg"
 coverAlt: "Three index cards taped to a notebook page, one each for Atelier, 2chat.dev and review-bot, with a short spec on each."
-order: 3
+order: 4
 links:
   - label: "review-bot on GitHub"
     href: "https://github.com/maropark/review-bot"

@@ -198,8 +198,22 @@ const { title, summary, kicker, role, year, tools, cover, coverAlt, links } = en
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+  .case-body :global(.shot-row--pair) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  /* Tall, narrow shots (a phone-sized panel) should not fill the column. */
+  .case-body :global(.shot-row--narrow) {
+    max-width: 30em;
+  }
+
   .case-body :global(figure) {
     margin: 0;
+  }
+
+  .case-body > :global(figure) {
+    margin: var(--space-lg) 0;
   }
 
   .case-body :global(figcaption) {
@@ -236,7 +250,8 @@ const { title, summary, kicker, role, year, tools, cover, coverAlt, links } = en
   }
 
   @media (max-width: 640px) {
-    .case-body :global(.shot-row--2) {
+    .case-body :global(.shot-row--2),
+    .case-body :global(.shot-row--pair:not(.shot-row--narrow)) {
       grid-template-columns: minmax(0, 1fr);
     }
 

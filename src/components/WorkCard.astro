@@ -8,14 +8,16 @@ interface Props {
   cover: string;
   coverAlt: string;
   index?: number;
+  /** The lead card spans the grid's full width, cover beside the text. */
+  lead?: boolean;
 }
 
-const { slug, title, summary, kicker, tools, cover, coverAlt, index = 0 } = Astro.props;
+const { slug, title, summary, kicker, tools, cover, coverAlt, index = 0, lead = false } = Astro.props;
 const patterns = ['w-kraft', 'w-dotgrid', 'w-tartan', 'w-linen'];
 const pattern = patterns[index % patterns.length];
 ---
 
-<a class="work-card paper-card paper-stacked" href={`/work/${slug}`}>
+<a class:list={['work-card paper-card paper-stacked', { 'work-card--lead': lead }]} href={`/work/${slug}`}>
   <span class:list={['washi-tape work-card-tape', pattern]} aria-hidden="true"></span>
   <img class="work-card-cover" src={cover} alt={coverAlt} width="1200" height="750" loading={index < 2 ? 'eager' : 'lazy'} />
   <div class="work-card-body">
@@ -117,6 +119,35 @@ const pattern = patterns[index % patterns.length];
     font-size: 1rem;
     font-weight: 700;
     color: var(--color-stamp-red);
+  }
+
+  @media (min-width: 641px) {
+    .work-card--lead {
+      grid-column: 1 / -1;
+      flex-direction: row;
+    }
+
+    /* The cover stretches to the text's height; crop from the right so a
+       caption written along the bottom left stays whole. */
+    .work-card--lead .work-card-cover {
+      width: 60%;
+      object-position: left center;
+      border-bottom: 0;
+      border-right: 1px solid var(--color-kraft);
+    }
+
+    .work-card--lead .work-card-body {
+      justify-content: center;
+      padding: var(--space-lg);
+    }
+
+    .work-card--lead .work-card-title {
+      font-size: 1.4rem;
+    }
+
+    .work-card--lead .work-card-more {
+      margin-top: 0;
+    }
   }
 
   /* The covers are daylight paper. At night, dim them so they do not glare. */

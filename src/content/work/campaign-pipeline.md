@@ -7,7 +7,7 @@ year: "2026"
 tools: ["Claude Code", "Python", "ffmpeg", "headless Chrome"]
 cover: "/work/campaign/cover.jpg"
 coverAlt: "Four campaign slides taped to a notebook page: the words Transparency, Choice and Fair in brush lettering, each with a black and white photograph."
-order: 1
+order: 2
 ---
 
 Renuwly is a small e-commerce brand I run. Its marketing has one designer, and that designer is an agent I built. The interesting problem was never getting a model to make a picture. It was deciding where a person has to say yes.

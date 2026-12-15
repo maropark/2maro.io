@@ -7,7 +7,7 @@ year: "2026"
 tools: ["HTML", "CSS", "JavaScript", "design tokens"]
 cover: "/work/design-systems/cover.jpg"
 coverAlt: "Three overlapping screenshots: the Broadsheet front page on warm newsprint, the dark Kinesis field guide, and the oxblood cover of the Dictionary."
-order: 2
+order: 3
 links:
   - label: "Broadsheet"
     href: "/broadsheet/"
